@@ -7,11 +7,11 @@
  * @returns {string}
  */
 export function normaliser(nom) {
-  return String(nom ?? '')
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/\./g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return String(nom ?? '') //si pas de nom prend vide
+    .normalize('NFD') // sépare les accents des caractères
+    .replace(/[̀-ͯ]/g, '') // enlève tout (g) les accents isolés
+    .toLowerCase() //tout minuscule
+    .replace(/\./g, '')  //enlève tout les points 
+    .replace(/\s+/g, ' ') //un ou plusieurs espaces => 1 seul
+    .trim(); //retire espace début fin
 }

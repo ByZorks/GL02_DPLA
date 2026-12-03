@@ -14,7 +14,7 @@ export function libelleHeure(creneau) {
   if (!Number.isInteger(creneau) || creneau < 0 || creneau > NB_CRENEAUX) {
     throw new RangeError(`Créneau invalide : ${creneau} (attendu un entier de 0 à ${NB_CRENEAUX})`);
   }
-  const heures = String(Math.floor(creneau / 2)).padStart(2, '0');
+  const heures = String(Math.floor(creneau / 2)).padStart(2, '0'); //pafstart: ajoute un 0 devant si besoin
   const minutes = creneau % 2 === 0 ? '00' : '30';
   return `${heures}h${minutes}`;
 }
@@ -22,7 +22,7 @@ export function libelleHeure(creneau) {
 /**
  * Libellé d'une plage de semaines : (20, 20) → « semaine 20 », (1, 19) → « semaines 1 à 19 ».
  * @param {number} deb première semaine
- * @param {number} [fin=deb] dernière semaine
+ * @param {number} [fin=deb] dernière semaine: si on n'envoie qu'un nombre, la fin vaut le début.
  * @returns {string}
  */
 export function libelleSemaines(deb, fin = deb) {
