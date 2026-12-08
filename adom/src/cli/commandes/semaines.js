@@ -1,4 +1,4 @@
-// Commande « adom semaines » (partie 3, Leonie) : graphique du nombre d'interventions par semaine (EF-03).
+// Graphique du nombre d'interventions par semaine (EF-03).
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chargerFichiers, lireEntier } from '../affichage.js';
@@ -16,7 +16,7 @@ export default {
       return 2;
     }
 
-    const { plannings, refus } = chargerFichiers(args); // affiche déjà les fichiers refusés
+    const { plannings, refus } = chargerFichiers(args);
     if (plannings.length === 0) {
       console.error('Aucun planning valide : pas de graphique.');
       return 1;
@@ -52,6 +52,6 @@ export default {
     const total = stats.reduce((somme, s) => somme + s.total, 0);
     console.log(`Graphique écrit : ${chemin}`);
     console.log(`${stats.length} semaine(s), ${total} intervention(s) au total.`);
-    return refus.length > 0 ? 1 : 0; // un fichier refusé n'empêche pas le graphique, mais c'est une anomalie
+    return refus.length > 0 ? 1 : 0; 
   }
 };
