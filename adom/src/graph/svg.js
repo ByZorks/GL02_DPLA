@@ -1,25 +1,24 @@
-// Partie 3 (Leonie) : dessin d'un diagramme en barres au format SVG.
+// Dessin d'un diagramme en barres au format SVG.
 // Un fichier SVG est du texte qui décrit une image : on construit ce texte à la main, sans bibliothèque.
 
 // Dimensions fixes de l'image et marges (section 8 des consignes).
 const LARGEUR = 800;
 const HAUTEUR = 450;
 const MARGE = { gauche: 60, droite: 20, haut: 50, bas: 70 };
-const COULEUR = '#2f6f9f'; // toutes les barres ont la même couleur
+
 
 // Protège un texte pour qu'il puisse être écrit dans un fichier SVG.
 // Sans cela, un « & » ou un « < » dans un nom casserait le fichier.
 // Reçoit un texte (ou un nombre) et renvoie le texte protégé.
 export function echapper(texte) {
   return String(texte)
-    .replaceAll('&', '&amp;') // en premier, sinon on protégerait aussi les & ajoutés juste après
+    .replaceAll('&', '&amp;') 
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 }
 
-// Choisit un pas de graduation « rond » (1, 2, 5, 10, 20, 50...) pour avoir au plus 6 graduations.
-// Exemple : max = 30 → pas de 10 (0, 10, 20, 30) ; max = 4 → pas de 1 (0 à 4).
+// Choisit un pas de graduation entier pour avoir au plus 6 graduations.
 // Reçoit la plus grande valeur à afficher et renvoie le pas entre deux graduations.
 export function pasGraduation(max) {
   let base = 1;
@@ -37,10 +36,9 @@ export function pasGraduation(max) {
 // Reçoit le titre, les titres des deux axes, les étiquettes (sous les barres) et les valeurs (hauteur des barres).
 // Renvoie le texte complet du fichier SVG.
 export function genererSvgBarres({ titre, titreAxeX, titreAxeY, etiquettes, valeurs }) {
-  // Zone où l'on dessine les barres (l'image moins les marges).
   const zoneLargeur = LARGEUR - MARGE.gauche - MARGE.droite;
   const zoneHauteur = HAUTEUR - MARGE.haut - MARGE.bas;
-  const basZone = MARGE.haut + zoneHauteur; // ordonnée de l'axe horizontal (y grandit vers le bas en SVG)
+  const basZone = MARGE.haut + zoneHauteur; 
 
   // Graduation de l'axe vertical : de 0 à un maximum arrondi vers le haut.
   const maxValeur = Math.max(0, ...valeurs);
@@ -69,7 +67,7 @@ export function genererSvgBarres({ titre, titreAxeX, titreAxeY, etiquettes, vale
     lignes.push(`  <text x="${MARGE.gauche - 8}" y="${y + 4}" text-anchor="end" font-size="12">${v}</text>`);
   }
 
-  // Les barres, avec la valeur écrite au-dessus (y compris 0) et l'étiquette en dessous.
+  // Les barres, avec la valeur écrite au-dessus et l'étiquette en dessous.
   valeurs.forEach((valeur, i) => {
     const xPlace = MARGE.gauche + i * place;
     const x = xPlace + (place - largeurBarre) / 2; // barre centrée dans sa place
@@ -82,7 +80,7 @@ export function genererSvgBarres({ titre, titreAxeX, titreAxeY, etiquettes, vale
     }
   });
 
-  // Les deux axes (traits noirs).
+  // dessins des deux axes.
   lignes.push(`  <line x1="${MARGE.gauche}" y1="${MARGE.haut}" x2="${MARGE.gauche}" y2="${basZone}" stroke="black"/>`);
   lignes.push(`  <line x1="${MARGE.gauche}" y1="${basZone}" x2="${LARGEUR - MARGE.droite}" y2="${basZone}" stroke="black"/>`);
 
