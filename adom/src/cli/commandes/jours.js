@@ -1,5 +1,4 @@
-// Commande « adom jours » (partie 3, Leonie) : graphique du nombre d'intervenants par jour
-// pour un domicile et une semaine (EF-04).
+// Graphique du nombre d'intervenants par jour pour un domicile et une semaine (EF-04).
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chargerFichiers, lireEntier } from '../affichage.js';
@@ -14,7 +13,7 @@ export default {
   description: 'Écrit le graphique des intervenants par jour',
   executer(args, options) {
     const semaine = lireEntier(options, 'semaine', null);
-    // --domicile et --semaine sont obligatoires, et il faut au moins un fichier.
+    // --domicile et --semaine sont obligatoires, il faut au moins un fichier.
     if (args.length === 0 || !options.domicile || semaine === null || semaine < 1 || semaine > 53) {
       console.error('Il faut des fichiers, --domicile et --semaine (entre 1 et 53).\nUsage : ' + this.usage);
       return 2;
@@ -35,11 +34,11 @@ export default {
       titre: `Intervenants par jour chez ${options.domicile} (semaine ${semaine})`,
       titreAxeX: 'Jour',
       titreAxeY: "Nombre d'intervenants",
-      etiquettes: JOURS, // lundi ... dimanche
+      etiquettes: JOURS, 
       valeurs: stats.map((s) => s.nombre)
     });
 
-    // Nom de fichier : « M. Alberti » → « m_alberti »
+    // Nom de fichier normalisé : « M. Alberti » → « m_alberti »
     const nomFichier = normaliser(options.domicile).replaceAll(' ', '_');
     const dossier = options.sortie ?? '.';
     const chemin = join(dossier, `intervenants_par_jour_${nomFichier}_S${semaine}.svg`);
