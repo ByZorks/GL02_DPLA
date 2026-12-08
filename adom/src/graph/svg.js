@@ -5,6 +5,7 @@
 const LARGEUR = 800;
 const HAUTEUR = 450;
 const MARGE = { gauche: 60, droite: 20, haut: 50, bas: 70 };
+const COULEUR = '#2f6690';
 
 
 // Protège un texte pour qu'il puisse être écrit dans un fichier SVG.
